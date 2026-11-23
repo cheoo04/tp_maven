@@ -1,5 +1,8 @@
 package fr.esir.omd.ci;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -20,6 +23,8 @@ public class TaskController {
     private TaskManager manager;
     private FileHandler fileHandler;
 
+    private static final Logger logger = LoggerFactory.getLogger(TaskController.class);
+    
     public TaskController(){
         manager = new TaskManager();
         fileHandler = new FileHandler();
@@ -35,8 +40,9 @@ public class TaskController {
         String title = titleField.getText();
         String description = descriptionField.getText();
 
+        logger.debug("Demande de sauvegarde au format {}", format);
         if (title.isEmpty() || description.isEmpty()) {
-            System.out.println("Les champs Titre et Description doivent être remplis.");
+            logger.warn("Champs Titre et Description non remplis, sauvegarde annulée");
             return;
         }
 
@@ -55,10 +61,10 @@ public class TaskController {
                     fileHandler.generatePdf(manager.getTasks(), "tasks.pdf");
                     break;
                 default:
-                    System.out.println("Format non supporté : " + format);
+                    logger.warn("Format non supporté : {}", format);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Erreur lors de la sauvegarde au format {}", format, e);
         }
     }
 }

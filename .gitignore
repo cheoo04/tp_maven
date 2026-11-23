@@ -1,2 +1,7 @@
 *.class
 *.lst
+logs/
+target/
+tasks.json
+tasks.csv
+tasks.pdf
