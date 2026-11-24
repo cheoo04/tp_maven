@@ -10,7 +10,6 @@ public class Task {
         this.description = description;
         this.completed = completed;
     }
-    
     public String getTitle() {
         return title;
     }

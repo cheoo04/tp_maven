@@ -24,7 +24,6 @@ public class TaskController {
     private FileHandler fileHandler;
 
     private static final Logger logger = LoggerFactory.getLogger(TaskController.class);
-    
     public TaskController(){
         manager = new TaskManager();
         fileHandler = new FileHandler();

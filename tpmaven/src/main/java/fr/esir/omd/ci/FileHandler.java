@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 
 public class FileHandler {
         private static final Logger logger = LoggerFactory.getLogger(FileHandler.class);
-        
+
         public void saveAsJson(List<Task> tasks, String filePath) throws IOException {
             logger.info("Export JSON de {} tâches vers {}", tasks.size(), filePath);
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
