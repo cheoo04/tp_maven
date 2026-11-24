@@ -1,69 +1,67 @@
 package fr.esir.omd.ci;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+/** Contrôleur de la vue JavaFX : gère la saisie d'une tâche et son export. */
 public class TaskController {
-    @FXML
-    private TextField titleField;
-    @FXML
-    private TextArea descriptionField;
-    @FXML
-    private Button saveJsonButton;
-    @FXML
-    private Button saveCsvButton;
-    @FXML
-    private Button savePdfButton;
+  @FXML private TextField titleField;
+  @FXML private TextArea descriptionField;
+  @FXML private Button saveJsonButton;
+  @FXML private Button saveCsvButton;
+  @FXML private Button savePdfButton;
 
-    private TaskManager manager;
-    private FileHandler fileHandler;
+  private TaskManager manager;
+  private FileHandler fileHandler;
 
-    private static final Logger logger = LoggerFactory.getLogger(TaskController.class);
-    public TaskController(){
-        manager = new TaskManager();
-        fileHandler = new FileHandler();
+  private static final Logger logger = LoggerFactory.getLogger(TaskController.class);
+
+  public TaskController() {
+    manager = new TaskManager();
+    fileHandler = new FileHandler();
+  }
+
+  /** Initialise la vue : associe chaque bouton à son action d'export. */
+  public void initialize() {
+    saveJsonButton.setOnAction(e -> saveTask("json"));
+    saveCsvButton.setOnAction(e -> saveTask("csv"));
+    savePdfButton.setOnAction(e -> saveTask("pdf"));
+  }
+
+  private void saveTask(String format) {
+    String title = titleField.getText();
+    String description = descriptionField.getText();
+
+    logger.debug("Demande de sauvegarde au format {}", format);
+    if (title.isEmpty() || description.isEmpty()) {
+      logger.warn("Champs Titre et Description non remplis, sauvegarde annulée");
+      return;
     }
 
-    public void initialize() {
-        saveJsonButton.setOnAction(e -> saveTask("json"));
-        saveCsvButton.setOnAction(e -> saveTask("csv"));
-        savePdfButton.setOnAction(e -> saveTask("pdf"));
+    Task task = new Task(title, description, false);
+    manager.addTask(task);
+
+    try {
+      switch (format) {
+        case "json":
+          fileHandler.saveAsJson(manager.getTasks(), "tasks.json");
+          break;
+        case "csv":
+          fileHandler.saveAsCsv(manager.getTasks(), "tasks.csv");
+          break;
+        case "pdf":
+          fileHandler.generatePdf(manager.getTasks(), "tasks.pdf");
+          break;
+        default:
+          logger.warn("Format non supporté : {}", format);
+      }
+    } catch (Exception e) {
+      logger.error("Erreur lors de la sauvegarde au format {}", format, e);
     }
-
-    private void saveTask(String format) {
-        String title = titleField.getText();
-        String description = descriptionField.getText();
-
-        logger.debug("Demande de sauvegarde au format {}", format);
-        if (title.isEmpty() || description.isEmpty()) {
-            logger.warn("Champs Titre et Description non remplis, sauvegarde annulée");
-            return;
-        }
-
-        Task task = new Task(title, description, false);
-        manager.addTask(task);
-
-        try {
-            switch (format) {
-                case "json":
-                    fileHandler.saveAsJson(manager.getTasks(), "tasks.json");
-                    break;
-                case "csv":
-                    fileHandler.saveAsCsv(manager.getTasks(), "tasks.csv");
-                    break;
-                case "pdf":
-                    fileHandler.generatePdf(manager.getTasks(), "tasks.pdf");
-                    break;
-                default:
-                    logger.warn("Format non supporté : {}", format);
-            }
-        } catch (Exception e) {
-            logger.error("Erreur lors de la sauvegarde au format {}", format, e);
-        }
-    }
+  }
 }
