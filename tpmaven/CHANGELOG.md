@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Partie 6 : Génération de rapports : Activité du projet (changelog)**
+
+
+[a008a5f853f313a](https://github.com/cheoo04/tp_maven/commit/a008a5f853f313a) cheoo04 *2026-12-04 04:34:59*
+
 **Partie 6 : Génération de rapports : Patterns d'erreur avec PMD (code mort volontaire)**
 
 
