@@ -5,3 +5,4 @@ target/
 tasks.json
 tasks.csv
 tasks.pdf
+dependency-reduced-pom.xml

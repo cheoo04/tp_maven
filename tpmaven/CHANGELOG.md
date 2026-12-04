@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+**Partie 8 : jar exécutable**
+
+
+[3f9b9ca1f96db9e](https://github.com/cheoo04/tp_maven/commit/3f9b9ca1f96db9e) cheoo04 *2026-12-04 09:19:54*
+
+**Partie 7 : Intégration avec l'outil Sonar**
+
+
+[28b44a25a23a566](https://github.com/cheoo04/tp_maven/commit/28b44a25a23a566) cheoo04 *2026-12-04 08:37:32*
+
 **Partie 6 : Génération de rapports : Activité du projet (changelog)**
 
 
