@@ -88,4 +88,26 @@ public class FileHandler {
       document.close();
     }
   }
+
+  public void generatePdfCopie(List<Task> tasks, String filePath)
+      throws DocumentException, IOException {
+    logger.info("Generation Pdf de {} tâches vers {}", tasks.size(), filePath);
+    Document document = new Document();
+    try {
+      PdfWriter.getInstance(document, new FileOutputStream(filePath));
+      document.open();
+      for (Task task : tasks) {
+        document.add(new Paragraph("Title: " + task.getTitle()));
+        document.add(new Paragraph("Description: " + task.getDescription()));
+        document.add(new Paragraph("Completed: " + task.isCompleted()));
+        document.add(new Paragraph("\n"));
+      }
+      logger.debug("Generation PDF terminé");
+    } catch (DocumentException | IOException e) {
+      logger.error("Échec de la generation PDF vers {}", filePath, e);
+      throw e;
+    } finally {
+      document.close();
+    }
+  }
 }

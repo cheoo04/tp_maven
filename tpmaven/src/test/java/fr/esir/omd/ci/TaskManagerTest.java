@@ -11,12 +11,15 @@ public class TaskManagerTest {
   public void addTaskAjouteUneTache() {
     TaskManager manager = new TaskManager();
     manager.addTask(new Task("Titre", "Desc", false));
-    assertEquals("Le manager devrait contenir exactement 1 tâche après l'ajout", 1, manager.getTasks().size());
+    assertEquals(
+        "Le manager devrait contenir exactement 1 tâche après l'ajout",
+        1,
+        manager.getTasks().size());
   }
 
-    @Test
+  @Test
   public void listeNeuveEstVide() {
-    TaskManager manager = new TaskManager();          
+    TaskManager manager = new TaskManager();
     assertTrue(manager.getTasks().isEmpty());
   }
 
@@ -26,5 +29,4 @@ public class TaskManagerTest {
     String titre = task.getTitle();
     assertEquals("Mon Titre", titre);
   }
-  
 }

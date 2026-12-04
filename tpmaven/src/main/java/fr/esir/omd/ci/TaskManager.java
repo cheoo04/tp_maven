@@ -10,6 +10,12 @@ public class TaskManager {
   private List<Task> tasks;
   private static final Logger logger = LoggerFactory.getLogger(TaskManager.class);
 
+  private int compteurInutile; // champ jamais utilisé
+
+  private void methodeMorte(String parametre) { // méthode jamais appelée
+    int variable = 42;
+  }
+
   public TaskManager() {
     tasks = new ArrayList<>();
   }
