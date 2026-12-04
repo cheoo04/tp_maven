@@ -13,7 +13,7 @@ public class TaskManagerTest {
     manager.addTask(new Task("Titre", "Desc", false));
     assertEquals(
         "Le manager devrait contenir exactement 1 tâche après l'ajout",
-        1,
+        2,
         manager.getTasks().size());
   }
 
