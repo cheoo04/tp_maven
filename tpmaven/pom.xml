@@ -12,6 +12,18 @@
   <!-- FIXME change it to the project's website -->
   <url>http://www.example.com</url>
 
+  <scm>
+  <connection>scm:git:https://github.com/cheoo04/tp_maven.git</connection>
+  <url>https://github.com/cheoo04/tp_maven</url>
+  </scm>
+
+  <developers>
+    <developer>
+      <id>cheoo04</id>
+      <name>cheoo04</name>
+    </developer>
+  </developers>
+
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>25</maven.compiler.source>
@@ -130,6 +142,34 @@
       </plugins>
     </pluginManagement>
     <plugins>
+      <!-- Plugin SCM -->
+      <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-scm-plugin</artifactId>
+          <version>2.1.0</version>
+      </plugin>
+      <!-- Plugin changelog -->
+      <plugin>
+          <groupId>se.bjurr.gitchangelog</groupId>
+          <artifactId>git-changelog-maven-plugin</artifactId>
+          <version>2.2.0</version>
+          <executions>
+              <!-- Template from file // -->
+              <execution>
+                  <id>GenerateGitChangelogTemplateFromFile</id>
+                  <phase>generate-sources</phase>
+                  <goals>
+                      <goal>git-changelog</goal>
+                  </goals>
+                  <configuration>
+                      <useIntegrations>true</useIntegrations>
+                      <templateFile>src/main/resources/changelog.mustache</templateFile>
+                      <readableTagName>-([^-]+?)$</readableTagName>
+                      <file>CHANGELOG.md</file>
+                  </configuration>
+              </execution>
+          </executions>
+      </plugin> 
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
@@ -195,6 +235,20 @@
           <linkXref>true</linkXref>
           <minimumTokens>100</minimumTokens>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-changelog-plugin</artifactId>
+        <version>3.0.0-M2</version>
+        <reportSets>
+          <reportSet>
+            <reports>
+              <report>changelog</report>
+              <report>dev-activity</report>
+              <report>file-activity</report>
+            </reports>
+          </reportSet>
+        </reportSets>
       </plugin>
     </plugins>
   </reporting>
